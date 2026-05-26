@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Agreement Verification</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="container glass-card">
+
+<h1>Agreement Verification</h1>
+
+<div id="verificationResult"></div>
+
+</div>
+
+<script type="module">
+
+import {
+db,
+collection,
+getDocs
+}
+from './js/firebase-config.js';
+
+const params =
+new URLSearchParams(window.location.search);
+
+const id = params.get("id");
+
+const snapshot =
+await getDocs(collection(db,"agreements"));
+
+snapshot.forEach(doc=>{
+
+const data = doc.data();
+
+if(data.id === id){
+
+document.getElementById(
+"verificationResult"
+).innerHTML = `
+<h2>Verified Agreement</h2>
+<p>${data.firstName}</p>
+<p>${data.secondName}</p>
+`;
+
+}
+
+});
+
+</script>
+
+</body>
+</html>

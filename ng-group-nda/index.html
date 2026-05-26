@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NG Group NDA</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container glass-card">
+
+<div class="brand-section">
+<img src="assets/ng-group-nda-logo.png" class="logo">
+
+<h1>NG Group NDA Agreement</h1>
+
+<p>Precision • Excellence • Experience</p>
+</div>
+
+<form id="ndaForm">
+
+<div class="grid-2">
+
+<input type="text" id="firstName" placeholder="First Party Name" required>
+
+<input type="email" id="firstEmail" placeholder="First Party Email" required>
+
+<input type="text" id="secondName" placeholder="Second Party Name" required>
+
+<input type="email" id="secondEmail" placeholder="Second Party Email" required>
+
+<input type="text" id="witnessName" placeholder="Witness Name" required>
+
+<input type="email" id="witnessEmail" placeholder="Witness Email" required>
+
+</div>
+
+<div id="clausesContainer"></div>
+
+<button type="submit" class="luxury-btn">
+Generate Agreement
+</button>
+
+</form>
+
+<div id="qrcode"></div>
+
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+</body>
+</html>
